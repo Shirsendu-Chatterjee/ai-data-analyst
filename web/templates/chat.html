@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Analyst Agent Chat</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 24px; background: #eef2ff; }
+    .panel { background: white; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 6px rgba(0,0,0,0.08); }
+    .chat-entry { border-bottom: 1px solid #eee; padding: 12px 0; }
+    .chat-entry:last-child { border-bottom: none; }
+    .button { background: #2563eb; color: white; border: none; padding: 12px 18px; border-radius: 6px; text-decoration: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>Phase 2: Business Strategy Chat</h1>
+    <p>Ask questions about the dataset, strategy, or insights and receive context-aware answers.</p>
+    <form action="/chat" method="post">
+      <label for="question">Question:</label><br>
+      <textarea id="question" name="question" rows="4" cols="70" required></textarea><br><br>
+      <button class="button" type="submit">Ask</button>
+    </form>
+    <a class="button" href="/">Back to dashboard</a>
+  </div>
+
+  {% if answer %}
+  <div class="panel">
+    <h2>Assistant Answer</h2>
+    <p>{{ answer }}</p>
+  </div>
+  {% endif %}
+
+  {% if state.chat_history %}
+  <div class="panel">
+    <h2>Chat History</h2>
+    {% for entry in state.chat_history %}
+      <div class="chat-entry">
+        <strong>Q:</strong> {{ entry.question }}<br>
+        <strong>A:</strong> {{ entry.answer }}
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</body>
+</html>

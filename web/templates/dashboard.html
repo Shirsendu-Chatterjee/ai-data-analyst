@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Analyst Agent Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 24px; background: #f4f7fa; }
+    .panel { background: white; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 6px rgba(0,0,0,0.08); }
+    .grid { display: grid; gap: 20px; }
+    .summary-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    h1, h2, h3 { margin-top: 0; }
+    .chart-block { margin-top: 20px; }
+    .button { background: #2563eb; color: white; border: none; padding: 12px 18px; border-radius: 6px; text-decoration: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>Phase 1: Data Ingestion & Dashboard</h1>
+    <p>Upload a CSV path to ingest, clean, preprocess, and explore your dataset.</p>
+    <form action="/phase1" method="post">
+      <label for="dataset_path">Local CSV file path:</label>
+      <input type="text" id="dataset_path" name="dataset_path" value="{{ state.dataset_path or '' }}" size="60" required>
+      <button class="button" type="submit">Load dataset</button>
+    </form>
+    <a class="button" href="/phase2">Go to phase 2 chat</a>
+  </div>
+
+  {% if state.summary %}
+  <div class="panel">
+    <h2>Dataset Summary</h2>
+    <div class="summary-row">
+      <div><strong>Rows:</strong> {{ state.summary.rows }}</div>
+      <div><strong>Columns:</strong> {{ state.summary.columns }}</div>
+      <div><strong>Current phase:</strong> {{ phase }}</div>
+    </div>
+    <h3>Missing values</h3>
+    <pre>{{ state.summary.missing_counts }}</pre>
+    <h3>Column types</h3>
+    <pre>{{ state.summary.dtypes }}</pre>
+  </div>
+  {% endif %}
+
+  {% if charts %}
+  <div class="panel">
+    <h2>Visualizations</h2>
+    <div class="grid">
+      {% for chart in charts %}
+        <div class="chart-block">{{ chart | safe }}</div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</body>
+</html>
